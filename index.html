@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Миньон переводчик 🟡🍌</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fef7c0;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #f1c40f;
+      text-shadow: 2px 2px #333;
+    }
+    textarea {
+      width: 80%;
+      height: 80px;
+      margin: 10px 0;
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #f1c40f;
+      outline: none;
+      transition: 0.3s;
+    }
+    textarea:focus {
+      box-shadow: 0 0 10px #f1c40f;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      background: linear-gradient(270deg, #ffea00, #fff700, #ffd500, #fff700, #ffea00);
+      background-size: 600% 600%;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      color: #2c3e50;
+      font-weight: bold;
+      text-shadow: 0 0 8px #fff700;
+      box-shadow: 0 0 25px #fff700, 0 0 50px #ffea00, 0 0 75px #ffd500;
+      animation: neonYellow 4s ease-in-out infinite;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 35px #fff700, 0 0 70px #ffea00, 0 0 100px #ffd500;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    @keyframes neonYellow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .output {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <h1>Переводчик на миньонский язык 🟡👓🍌</h1>
+
+  <textarea id="inputText" placeholder="Напиши фразу на русском..."></textarea><br>
+  <button onclick="translateToMinion()">Перевести</button>
+
+  <div class="output" id="outputText"></div>
+
+  <script>
+    const minionDict = {
+      "привет": "Bello",
+      "пока": "Poopaye",
+      "спасибо": "Tank yu",
+      "люблю": "Me want bananaaa!",
+      "да": "Si",
+      "нет": "No",
+      "друг": "Papoi",
+      "еда": "Bananonina",
+      "играть": "Tulaliloo ti amo",
+      "я": "Me",
+      "тебя": "you",
+      "как дела": "Tulaliloo?",
+      "как тебя зовут": "Para tu nom?",
+      "меня зовут": "Me nom",
+      "доброе утро": "Bello!",
+      "добрый вечер": "Bello papaguena!",
+      "спокойной ночи": "Poopaye zzz",
+      "мама": "Mamáaaaa",
+      "папа": "Papoiii",
+      "банан": "Banana!!!",
+      "павло": "Pavlito",
+      "настя": "Nasti-banana",
+      "максим": "Maxito-ne-zoxodito-gifthabito"
+    };
+
+    function translateToMinion() {
+      let text = document.getElementById("inputText").value.toLowerCase().trim();
+      let result = text;
+
+      for (let phrase in minionDict) {
+        if (text.includes(phrase)) {
+          result = result.replaceAll(phrase, minionDict[phrase]);
+        }
+      }
+
+      const words = result.split(/\s+/);
+      result = words.map(word => {
+        if (minionDict[word]) {
+          return minionDict[word];
+        }
+        return word;
+      }).join(" ");
+
+      document.getElementById("outputText").textContent = result;
+    }
+  </script>
+</body>
+</html>
